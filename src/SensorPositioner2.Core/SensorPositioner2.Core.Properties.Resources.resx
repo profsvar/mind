@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="RSAPublicKey" xml:space="preserve"><value>&lt;RSAKeyValue&gt;&lt;Modulus&gt;nOAjh1p1OmkT2efSKzhelGu6m8GlQt6FmfPTiZyGisVI5Io4xt1vkw7BNDNN9/RJNPovmedzskEIsT+4JcjK3ftAxeWPqaqJYjU/zudo/ecftsxJtTNKnkTfsgmYy8lFj3Q8uEUtyfYRF7/xA8/9zRHUJ7pfVOQdTvXiCR/gsnNBLzPKcnY2e9q2iKpoj1O1G69PdPUbEQTsCnvm4RM1799m/SCgH9LvMwSP2RL8mRGRS0XnCxqXk6s5jrmXzKphDhkOD9LjVhNBERy/h1viO7/MB1NttD9SY/W2M0z2o0Qzh98yV+l05w7bXSC+GLUc2Uc7/0spbt5VsF9iJJeI2Oi1sycqyhLN+twqzK1aQ+QybS5LZkysiPlI+T65fmRM4Sj/ArWpFFx/1yqVmOCQh2Zl6vGrr5BbCIvPNnUNHVJ/SgfMtMEx0hR4OOjyD5fzXgGYVBqlDqvVi/ZVqqm5CJuUruoxpq3Yur7xS54yGKO5zTxgnKeREl61jzyeS4BMqlgf1Kr57bShQ9Z55Hju3KAn/ltDTPmZnB+rEYvhLC63z97ri+n0N2r3SvGaJGmFpzEhNCXN9z1TQk6ufPH0tjB1/gv2jnA4ZDgf5zpEpXfBNvKFXDt4G+fWN7mvcfp1gNyW4zAPFAixQRtbvhAGCjzY1j5ndFMsJSu4BviEnUk=&lt;/Modulus&gt;&lt;Exponent&gt;AQAB&lt;/Exponent&gt;&lt;/RSAKeyValue&gt;</value></data>
+  </root>

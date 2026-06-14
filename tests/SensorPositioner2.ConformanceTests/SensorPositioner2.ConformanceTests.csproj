@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SensorPositioner2.ConformanceTests</AssemblyName>
+    <RootNamespace>SensorPositioner2.ConformanceTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/SensorPositioner2.Core/SensorPositioner2.Core.csproj" />
+    <ProjectReference Include="../../src/SensorPositioner2.Base/SensorPositioner2.Base.csproj" />
+    <ProjectReference Include="../../src/Prizma.Device/Prizma.Device.csproj" />
+    <ProjectReference Include="../../src/Prizma.Base/Prizma.Base.csproj" />
+    <ProjectReference Include="../../src/Prizma.MathTools/Prizma.MathTools.csproj" />
+  </ItemGroup>
+
+  <!-- Конфигурационные файлы рядом с exe, чтобы Sys.Initialize() их нашёл -->
+  <ItemGroup>
+    <None Include="../../config/settings.xml" Link="settings.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="runtime/license.txt" Link="license.txt" Condition="Exists('runtime/license.txt')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="runtime/persist.bin" Link="persist.bin" Condition="Exists('runtime/persist.bin')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

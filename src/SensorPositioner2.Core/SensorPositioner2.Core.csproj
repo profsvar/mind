@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SensorPositioner2.Core</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Device.Gpio">
+      <HintPath>../../libs/System.Device.Gpio.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines">
+      <HintPath>../../libs/System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="Tmds.DBus.Protocol">
+      <HintPath>../../libs/Tmds.DBus.Protocol.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SensorPositioner2.Base/SensorPositioner2.Base.csproj" />
+    <ProjectReference Include="../Prizma.Base/Prizma.Base.csproj" />
+    <ProjectReference Include="../Prizma.Device/Prizma.Device.csproj" />
+    <ProjectReference Include="../Prizma.MathTools/Prizma.MathTools.csproj" />
+    <ProjectReference Include="../Prizma.OpenCV/Prizma.OpenCV.csproj" />
+  </ItemGroup>
+</Project>

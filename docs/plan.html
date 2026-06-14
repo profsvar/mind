@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIZIon — Дорожная карта</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f5f0eb;
+    --surface: #ffffff;
+    --surface2: #faf7f4;
+    --border: #e0d8d0;
+    --border2: #c8bdb4;
+    --text: #2a1f24;
+    --muted: #7a6b72;
+    --accent: #8E2157;
+    --accent2: #a8326a;
+    --accent-light: #f3e4ec;
+    --todo: #f0ebe6;
+    --todo-t: #7a6b72;
+    --inprogress: #f3e4ec;
+    --inprogress-b: #8E2157;
+    --inprogress-t: #8E2157;
+    --done: #e8f5e9;
+    --done-b: #2e7d32;
+    --done-t: #2e7d32;
+    --blocked: #fce4ec;
+    --blocked-b: #c62828;
+    --blocked-t: #c62828;
+    --green: #2e7d32;
+    --red: #c62828;
+    --yellow: #f9a825;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .header {
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--surface);
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .logo {
+    width: 40px; height: 40px;
+    background: var(--accent);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #fff; font-weight: 700;
+  }
+  .header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .header-sub { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+  .header-right { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  .stats-bar {
+    display: flex; gap: 24px; padding: 1rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    background: var(--surface);
+  }
+  .stat { display: flex; align-items: center; gap: 8px; }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .stat-label { font-size: 12px; color: var(--muted); }
+  .stat-num { font-size: 14px; font-weight: 600; }
+
+  .progress-wrap { padding: 1rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+  .progress-bar { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.5s ease; border-radius: 2px; }
+
+  .board-scroll { overflow-x: auto; padding: 1.5rem 2.5rem 2rem; }
+  .board { display: grid; grid-template-columns: repeat(4, 280px); gap: 16px; min-width: max-content; }
+
+  .column { display: flex; flex-direction: column; gap: 0; }
+  .column-header {
+    padding: 10px 14px;
+    border-radius: 4px 4px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: var(--surface2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .col-count {
+    background: var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: auto;
+  }
+  .cards-wrap {
+    border: 1px solid var(--border);
+    border-radius: 0 0 4px 4px;
+    background: var(--surface);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 100px;
+  }
+
+  .sprint-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .sprint-card:hover { border-color: var(--border2); }
+  .sprint-card.status-inprogress { border-left: 3px solid var(--accent); }
+  .sprint-card.status-done { border-left: 3px solid var(--green); }
+  .sprint-card.status-blocked { border-left: 3px solid var(--red); }
+  .sprint-card.status-planned { border-left: 3px solid var(--yellow); }
+
+  .card-top { padding: 12px 12px 10px; }
+  .card-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .sprint-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .status-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+  }
+  .badge-done { background: var(--done); color: var(--done-t); border: 1px solid rgba(46,125,50,0.3); }
+  .badge-inprogress { background: var(--inprogress); color: var(--inprogress-t); border: 1px solid rgba(142,33,87,0.3); }
+  .badge-planned { background: #fff8e1; color: #f57f17; border: 1px solid rgba(249,168,37,0.3); }
+  .badge-blocked { background: var(--blocked); color: var(--blocked-t); border: 1px solid rgba(198,40,40,0.3); }
+
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .card-desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  .tasks-wrap { padding: 0 12px 6px; }
+  .task-item {
+    display: flex; align-items: flex-start; gap: 7px;
+    padding: 4px 0;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .task-item:first-child { border-top: none; }
+  .task-check {
+    width: 13px; height: 13px;
+    border: 1.5px solid var(--border2);
+    border-radius: 3px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+  }
+  .task-check.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .task-text.done { text-decoration: line-through; color: var(--border2); }
+
+  .qa-wrap {
+    padding: 8px 12px 10px;
+    background: var(--accent-light);
+    border-top: 1px solid var(--border);
+  }
+  .qa-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .qa-item {
+    display: flex; align-items: flex-start; gap: 7px;
+    padding: 3px 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .qa-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border2); margin-top: 5px; flex-shrink: 0; }
+  .qa-dot.ok { background: var(--green); }
+  .qa-dot.warn { background: var(--yellow); }
+
+  .card-footer {
+    padding: 7px 12px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">V</div>
+    <div>
+      <h1>VIZIon / SensorPositioner2 v2.5.1</h1>
+      <div class="header-sub">Q-VISION · QVAZAR · РЭ 72884111.425800.78.00</div>
+    </div>
+  </div>
+  <div class="header-right">Обновлено: 2026-06-14</div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-dot" style="background:var(--green)"></div><span class="stat-label">Сделано</span><span class="stat-num">5</span></div>
+  <div class="stat"><div class="stat-dot" style="background:var(--accent)"></div><span class="stat-label">В работе</span><span class="stat-num">2</span></div>
+  <div class="stat"><div class="stat-dot" style="background:var(--yellow)"></div><span class="stat-label">Запланировано</span><span class="stat-num">3</span></div>
+  <div class="stat"><div class="stat-dot" style="background:var(--red)"></div><span class="stat-label">Заблокировано</span><span class="stat-num">1</span></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label"><span>Прогресс roadmap</span><span>50%</span></div>
+  <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+</div>
+
+<div class="board-scroll">
+<div class="board">
+
+  <!-- СДЕЛАНО -->
+  <div class="column">
+    <div class="column-header" style="border-top: 3px solid var(--green)">
+      Сделано <span class="col-count">5</span>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="sprint-card status-done">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R1</span>
+            <span class="status-badge badge-done">DONE</span>
+          </div>
+          <div class="card-title">Conformance tests 47/47 PASS</div>
+          <div class="card-desc">Headless Modbus-тесты по РЭ. Отчёт: CONFORMANCE_REPORT.md</div>
+        </div>
+        <div class="tasks-wrap">
+          <div class="task-item"><div class="task-check done">✓</div><span class="task-text done">settings.xml §5.7.1</span></div>
+          <div class="task-item"><div class="task-check done">✓</div><span class="task-text done">Modbus FC 3/4/6/16</span></div>
+          <div class="task-item"><div class="task-check done">✓</div><span class="task-text done">Float IEEE754, NaN→0</span></div>
+        </div>
+        <div class="card-footer">2026-06-13</div>
+      </div>
+
+      <div class="sprint-card status-done">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R2</span>
+            <span class="status-badge badge-done">DONE</span>
+          </div>
+          <div class="card-title">Modbus порт 503</div>
+          <div class="card-desc">Исправлен дефолт с 502 на 503 (§5.7.1 РЭ)</div>
+        </div>
+        <div class="card-footer">2026-06-13</div>
+      </div>
+
+      <div class="sprint-card status-done">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R3</span>
+            <span class="status-badge badge-done">DONE</span>
+          </div>
+          <div class="card-title">QVAZAR / VIZIon брендинг</div>
+          <div class="card-desc">QvazarTheme, QvazarAssets, QvazarWindowBranding, vizion-icon</div>
+        </div>
+        <div class="tasks-wrap">
+          <div class="task-item"><div class="task-check done">✓</div><span class="task-text done">Палитра #8E2157</span></div>
+          <div class="task-item"><div class="task-check done">✓</div><span class="task-text done">AssemblyTitle = VIZIon</span></div>
+        </div>
+        <div class="card-footer">2026-06-13</div>
+      </div>
+
+      <div class="sprint-card status-done">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R4</span>
+            <span class="status-badge badge-done">DONE</span>
+          </div>
+          <div class="card-title">GUI под Xvfb (Linux)</div>
+          <div class="card-desc">Avalonia + Skia + OpenCV 4.13.0 native</div>
+        </div>
+        <div class="card-footer">2026-06-13</div>
+      </div>
+
+      <div class="sprint-card status-done">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R5</span>
+            <span class="status-badge badge-done">DONE</span>
+          </div>
+          <div class="card-title">Документация Mind/docs</div>
+          <div class="card-desc">claude.md, plan.html, skill q-vision-development</div>
+        </div>
+        <div class="card-footer">2026-06-14</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- В РАБОТЕ -->
+  <div class="column">
+    <div class="column-header" style="border-top: 3px solid var(--accent)">
+      В работе <span class="col-count">2</span>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="sprint-card status-inprogress">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R6</span>
+            <span class="status-badge badge-inprogress">IN PROGRESS</span>
+          </div>
+          <div class="card-title">Сверка UI с макетами</div>
+          <div class="card-desc">Эталоны: UI_QVAZAR_MAIN, SETTINGS, MENU, TRACE, DIALOG</div>
+        </div>
+        <div class="tasks-wrap">
+          <div class="task-item"><div class="task-check"></div><span class="task-text">Главное окно vs MAIN</span></div>
+          <div class="task-item"><div class="task-check"></div><span class="task-text">Настройки vs SETTINGS</span></div>
+          <div class="task-item"><div class="task-check"></div><span class="task-text">Меню vs MENU</span></div>
+        </div>
+        <div class="qa-wrap">
+          <div class="qa-title">QA</div>
+          <div class="qa-item"><div class="qa-dot warn"></div>Запуск в демо-режиме, визуальное сравнение</div>
+          <div class="qa-item"><div class="qa-dot warn"></div>Скриншоты для каждого экрана</div>
+        </div>
+        <div class="card-footer">docs/claude.md § UI</div>
+      </div>
+
+      <div class="sprint-card status-inprogress">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R7</span>
+            <span class="status-badge badge-inprogress">IN PROGRESS</span>
+          </div>
+          <div class="card-title">Обновить GUI_SCREENSHOT.png</div>
+          <div class="card-desc">Скриншот GUI в демо-режиме после сверки с макетами</div>
+        </div>
+        <div class="qa-wrap">
+          <div class="qa-title">QA</div>
+          <div class="qa-item"><div class="qa-dot warn"></div>Демо-режим, 1280×800</div>
+        </div>
+        <div class="card-footer">Mind/GUI_SCREENSHOT.png</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ЗАПЛАНИРОВАНО -->
+  <div class="column">
+    <div class="column-header" style="border-top: 3px solid var(--yellow)">
+      Запланировано <span class="col-count">3</span>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="sprint-card status-planned">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R8</span>
+            <span class="status-badge badge-planned">PLANNED</span>
+          </div>
+          <div class="card-title">Modbus: блоки 400/700</div>
+          <div class="card-desc">Синхронизация с РЭ или документирование отклонений</div>
+        </div>
+        <div class="qa-wrap">
+          <div class="qa-title">QA</div>
+          <div class="qa-item"><div class="qa-dot"></div>Conformance tests → 47/47 PASS</div>
+          <div class="qa-item"><div class="qa-dot"></div>Обновить CONFORMANCE_REPORT.md</div>
+        </div>
+        <div class="card-footer">TcpModbusBackend.cs</div>
+      </div>
+
+      <div class="sprint-card status-planned">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R9</span>
+            <span class="status-badge badge-planned">PLANNED</span>
+          </div>
+          <div class="card-title">Modbus: рег.108–115</div>
+          <div class="card-desc">Координаты левой/правой точек — в РЭ «зарезервированы»</div>
+        </div>
+        <div class="qa-wrap">
+          <div class="qa-title">QA</div>
+          <div class="qa-item"><div class="qa-dot"></div>Conformance tests → 47/47 PASS</div>
+        </div>
+        <div class="card-footer">AlgoType1IORegsFiller</div>
+      </div>
+
+      <div class="sprint-card status-planned">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R10</span>
+            <span class="status-badge badge-planned">PLANNED</span>
+          </div>
+          <div class="card-title">OpenCV native на Windows</div>
+          <div class="card-desc">Проверка нативных библиотек OpenCvSharp на dev-машине</div>
+        </div>
+        <div class="qa-wrap">
+          <div class="qa-title">QA</div>
+          <div class="qa-item"><div class="qa-dot"></div>GUI запускается, CV-алгоритмы работают</div>
+        </div>
+        <div class="card-footer">Prizma.OpenCV</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ЗАБЛОКИРОВАНО -->
+  <div class="column">
+    <div class="column-header" style="border-top: 3px solid var(--red)">
+      Заблокировано <span class="col-count">1</span>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="sprint-card status-blocked">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="sprint-num">R11</span>
+            <span class="status-badge badge-blocked">BLOCKED</span>
+          </div>
+          <div class="card-title">Тесты со стендом</div>
+          <div class="card-desc">LS2D (192.168.1.146) + Motor PCB (192.168.1.20) — железо недоступно в headless CI</div>
+        </div>
+        <div class="tasks-wrap">
+          <div class="task-item"><div class="task-check"></div><span class="task-text">Detect sensor</span></div>
+          <div class="task-item"><div class="task-check"></div><span class="task-text">Profile read live</span></div>
+          <div class="task-item"><div class="task-check"></div><span class="task-text">Motor PCB sync</span></div>
+        </div>
+        <div class="card-footer">Требуется физический стенд</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  VIZIon · SensorPositioner2 v2.5.1 · Q-VISION · QVAZAR · docs/plan.html
+</div>
+
+</body>
+</html>

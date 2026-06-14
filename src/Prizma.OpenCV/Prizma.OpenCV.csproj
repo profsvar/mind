@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Prizma.OpenCV</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenCvSharp4" Version="4.13.0.20260602" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20260602" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Prizma.Base/Prizma.Base.csproj" />
+  </ItemGroup>
+  <!-- Copy native OpenCV extern library to runtimes/linux-x64/native/ in output (where .NET 8 looks for it) -->
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)../../libs/native/linux-x64/libOpenCvSharpExtern.so"
+             Condition="Exists('$(MSBuildThisFileDirectory)../../libs/native/linux-x64/libOpenCvSharpExtern.so')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>runtimes/linux-x64/native/libOpenCvSharpExtern.so</Link>
+    </Content>
+  </ItemGroup>
+</Project>
